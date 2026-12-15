@@ -1,0 +1,267 @@
+import type { PropertyDef as $PropertyDef } from '@osdk/client';
+import { $osdkMetadata } from '../../OntologyMetadata.js';
+import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { AgentSession } from './AgentSession.js';
+import type { BackendService } from './BackendService.js';
+import type {
+  PropertyKeys as $PropertyKeys,
+  ObjectTypeDefinition as $ObjectTypeDefinition,
+  ObjectMetadata as $ObjectMetadata,
+} from '@osdk/client';
+import type {
+  ObjectSet as $ObjectSet,
+  Osdk as $Osdk,
+  OsdkObject as $OsdkObject,
+  PropertyValueWireToClient as $PropType,
+  SingleLinkAccessor as $SingleLinkAccessor,
+} from '@osdk/client';
+
+export namespace McpToolEndpoint {
+  export type PropertyKeys =
+    | 'createdAt'
+    | 'description'
+    | 'displayName'
+    | 'egressPermitted'
+    | 'entityId'
+    | 'executionMode'
+    | 'governanceStatus'
+    | 'inputSchema'
+    | 'isActive'
+    | 'registeredAt'
+    | 'toolId'
+    | 'updatedAt'
+    | 'validationDigest';
+
+  export interface Links {
+    readonly backendServices: BackendService.ObjectSet;
+    readonly sessions: $SingleLinkAccessor<AgentSession>;
+  }
+
+  export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Description'
+     */
+    readonly description: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DisplayName'
+     */
+    readonly displayName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EgressPermitted'
+     */
+    readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExecutionMode'
+     */
+    readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'InputSchema'
+     */
+    readonly inputSchema: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsActive'
+     */
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ToolId'
+     */
+    readonly toolId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
+  }
+  export type StrictProps = Props;
+
+  export interface ObjectSet extends $ObjectSet<McpToolEndpoint, McpToolEndpoint.ObjectSet> {}
+
+  export type OsdkInstance<
+    OPTIONS extends never | '$rid' = never,
+    K extends keyof McpToolEndpoint.Props = keyof McpToolEndpoint.Props,
+  > = $Osdk.Instance<McpToolEndpoint, OPTIONS, K>;
+
+  /** @deprecated use OsdkInstance */
+  export type OsdkObject<
+    OPTIONS extends never | '$rid' = never,
+    K extends keyof McpToolEndpoint.Props = keyof McpToolEndpoint.Props,
+  > = OsdkInstance<OPTIONS, K>;
+}
+
+export interface McpToolEndpoint extends $ObjectTypeDefinition {
+  osdkMetadata: typeof $osdkMetadata;
+  type: 'object';
+  apiName: 'McpToolEndpoint';
+  primaryKeyApiName: 'entityId';
+  primaryKeyType: 'string';
+  __DefinitionMetadata?: {
+    objectSet: McpToolEndpoint.ObjectSet;
+    props: McpToolEndpoint.Props;
+    linksType: McpToolEndpoint.Links;
+    strictProps: McpToolEndpoint.StrictProps;
+    requiredProps: 'entityId';
+    apiName: 'McpToolEndpoint';
+    description: 'A registered MCP tool endpoint that AI agents can discover and invoke through the gateway.';
+    displayName: 'MCP Tool Endpoint';
+    icon: {
+      type: 'blueprint';
+      color: '#2D72D2';
+      name: 'cube';
+    };
+    implements: [];
+    interfaceMap: {
+      DomainGovernedArtifact: {};
+    };
+    inverseInterfaceMap: {
+      DomainGovernedArtifact: {};
+    };
+    links: {
+      backendServices: $ObjectMetadata.Link<BackendService, true>;
+      sessions: $ObjectMetadata.Link<AgentSession, false>;
+    };
+    pluralDisplayName: '';
+    primaryKeyApiName: 'entityId';
+    primaryKeyType: 'string';
+    properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Description'
+       */
+      description: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DisplayName'
+       */
+      displayName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EgressPermitted'
+       */
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExecutionMode'
+       */
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'InputSchema'
+       */
+      inputSchema: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsActive'
+       */
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ToolId'
+       */
+      toolId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+    };
+    rid: 'ri.McpToolEndpoint';
+    status: 'ACTIVE';
+    titleProperty: 'entityId';
+    type: 'object';
+    visibility: undefined;
+  };
+}
+
+export const McpToolEndpoint = {
+  type: 'object',
+  apiName: 'McpToolEndpoint',
+  osdkMetadata: $osdkMetadata,
+  primaryKeyApiName: 'entityId',
+  primaryKeyType: 'string',
+  internalDoNotUseMetadata: {
+    rid: 'ri.McpToolEndpoint',
+  },
+} satisfies McpToolEndpoint & { internalDoNotUseMetadata: { rid: string } } as McpToolEndpoint;

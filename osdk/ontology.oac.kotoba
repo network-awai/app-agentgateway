@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for network-awai/app-agentgateway
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology network.awai.agentgatewaymcp.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "network-awai/app-agentgateway")
+  (:iri-base "https://itonami.cloud/ns/agent-gateway-mcp#")
+
+  (class :agent-gateway-mcp/McpToolEndpoint
+    (:extends [:kotoba/Resource])
+    (:implements [:agent-gateway-mcp/DomainGovernedArtifact])
+    (:primary-key :agent-gateway-mcp/entityId)
+    (:required [:agent-gateway-mcp/entityId :agent-gateway-mcp/toolId :agent-gateway-mcp/displayName :agent-gateway-mcp/description :agent-gateway-mcp/inputSchema :agent-gateway-mcp/isActive :agent-gateway-mcp/registeredAt])
+    (:invariant "Every McpToolEndpoint must be associated with at least one active BackendService, and no tool invocation may proceed against a deactivated e")
+    (:meaning "Enforces that all MCP tool invocations are routed through authorized backend services and that tool endpoints maintain valid registration re"))
+
+  (class :agent-gateway-mcp/AgentSession
+    (:extends [:kotoba/Resource])
+    (:implements [:agent-gateway-mcp/DomainGovernedArtifact])
+    (:primary-key :agent-gateway-mcp/entityId)
+    (:required [:agent-gateway-mcp/entityId :agent-gateway-mcp/agentId :agent-gateway-mcp/protocolVersion :agent-gateway-mcp/discoveredToolCount :agent-gateway-mcp/invocationCount :agent-gateway-mcp/isActive :agent-gateway-mcp/startedAt])
+    (:invariant "An AgentSession must have a startedAt timestamp, and termination must occur only after all in-flight XrpcRequests have completed or been can")
+    (:meaning "Manages the lifecycle of agent sessions, ensuring proper initialization, activity tracking, and graceful termination."))
+
+  (class :agent-gateway-mcp/XrpcRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:agent-gateway-mcp/DomainGovernedArtifact])
+    (:primary-key :agent-gateway-mcp/entityId)
+    (:required [:agent-gateway-mcp/entityId :agent-gateway-mcp/method :agent-gateway-mcp/payloadSizeBytes :agent-gateway-mcp/responseTimeMs :agent-gateway-mcp/isSuccessful :agent-gateway-mcp/receivedAt])
+    (:invariant "A GatewayDeployment may only be marked isLive if all associated BackendServices report isHealthy as true and the version string is non-empty")
+    (:meaning "Controls the promotion of gateway deployments to live status, ensuring version consistency and health verification before traffic cutover."))
+
+  (class :agent-gateway-mcp/BackendService
+    (:extends [:kotoba/Resource])
+    (:implements [:agent-gateway-mcp/DomainGovernedArtifact])
+    (:primary-key :agent-gateway-mcp/entityId)
+    (:required [:agent-gateway-mcp/entityId :agent-gateway-mcp/serviceId :agent-gateway-mcp/endpointUrl :agent-gateway-mcp/supportedToolCount :agent-gateway-mcp/isHealthy :agent-gateway-mcp/avgLatencyMs :agent-gateway-mcp/lastHealthCheckAt])
+    (:invariant "Every McpMessage must have a valid messageType from the MCP specification and a sentAt timestamp; error messages must have isError set to tr")
+    (:meaning "Ensures that MCP messages exchanged over XRPC maintain protocol compliance and that error states are properly captured for observability."))
+
+  (class :agent-gateway-mcp/GatewayDeployment
+    (:extends [:kotoba/Resource])
+    (:implements [:agent-gateway-mcp/DomainGovernedArtifact])
+    (:primary-key :agent-gateway-mcp/entityId)
+    (:required [:agent-gateway-mcp/entityId :agent-gateway-mcp/deploymentId :agent-gateway-mcp/environment :agent-gateway-mcp/version :agent-gateway-mcp/isLive :agent-gateway-mcp/deployedAt :agent-gateway-mcp/requestCount])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A Cloudflare Worker deployment instance of the agent gateway application."))
+
+  (class :agent-gateway-mcp/McpMessage
+    (:extends [:kotoba/Resource])
+    (:implements [:agent-gateway-mcp/DomainGovernedArtifact])
+    (:primary-key :agent-gateway-mcp/entityId)
+    (:required [:agent-gateway-mcp/entityId :agent-gateway-mcp/messageType :agent-gateway-mcp/direction :agent-gateway-mcp/payloadSizeBytes :agent-gateway-mcp/isError :agent-gateway-mcp/sentAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A single MCP protocol message (JSON-RPC 2.0) exchanged between an agent and the gateway."))
+
+  (relation :agent-gateway-mcp/sessionUsesTool
+    (:from :agent-gateway-mcp/AgentSession)
+    (:to :agent-gateway-mcp/McpToolEndpoint)
+    (:foreign-key :agent-gateway-mcp/entityId))
+
+  (relation :agent-gateway-mcp/toolRoutedToService
+    (:from :agent-gateway-mcp/McpToolEndpoint)
+    (:to :agent-gateway-mcp/BackendService)
+    (:foreign-key :agent-gateway-mcp/entityId))
+
+  (relation :agent-gateway-mcp/requestCarriesMessage
+    (:from :agent-gateway-mcp/XrpcRequest)
+    (:to :agent-gateway-mcp/McpMessage)
+    (:foreign-key :agent-gateway-mcp/entityId))
+
+  (relation :agent-gateway-mcp/deploymentHostsService
+    (:from :agent-gateway-mcp/GatewayDeployment)
+    (:to :agent-gateway-mcp/BackendService)
+    (:foreign-key :agent-gateway-mcp/entityId))
+
+  (relation :agent-gateway-mcp/sessionSendsRequest
+    (:from :agent-gateway-mcp/AgentSession)
+    (:to :agent-gateway-mcp/XrpcRequest)
+    (:foreign-key :agent-gateway-mcp/entityId))
+
+  (action :agent-gateway-mcp/register-tool-endpoint
+    (:target :agent-gateway-mcp/McpToolEndpoint)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new MCP tool endpoint in the gateway's tool catalog, making it discoverable by AI agents."))
+
+  (action :agent-gateway-mcp/deactivate-tool-endpoint
+    (:target :agent-gateway-mcp/McpToolEndpoint)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a tool endpoint as inactive, preventing further invocations while preserving its registration record."))
+
+  (action :agent-gateway-mcp/terminate-agent-session
+    (:target :agent-gateway-mcp/AgentSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Close an active agent session, releasing resources and recording final session metrics."))
+
+  (action :agent-gateway-mcp/promote-backend-service
+    (:target :agent-gateway-mcp/BackendService)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a backend service as healthy and eligible to receive routed MCP tool calls."))
+
+  (action :agent-gateway-mcp/deploy-gateway-version
+    (:target :agent-gateway-mcp/GatewayDeployment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new deployment record for the agent gateway and mark it as live, replacing the previous active deployment."))
+
+  (action :agent-gateway-mcp/flag-errored-message
+    (:target :agent-gateway-mcp/McpMessage)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flag an MCP message as an error for diagnostic review and potential retry."))
+
+)
