@@ -1,0 +1,24 @@
+; Markdown Documentation OaC Manifest for network-awai/app-agentgateway
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology network.awai.agentgatewaymcprouter.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "network-awai/app-agentgateway")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 2)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 793)
+    (:md/sha256 "99355e4142b8444c35c17f7ee52362fd8dab74b6a475b3b5f83e15fae23cafa2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/gateway-rpc-aiueos-dapp.md")
+    (:md/role :doc)
+    (:md/bytes 2148)
+    (:md/sha256 "8370e76d2c4d58c687a9297a6866089ffce8126c0839637a6a6b496d98e16cf6"))
+
+)

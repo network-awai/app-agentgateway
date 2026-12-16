@@ -17,25 +17,34 @@ import type {
 
 export namespace GatewayDeployment {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'deployedAt'
-    | 'deploymentId'
+    | 'deploymentRegion'
     | 'egressPermitted'
     | 'entityId'
-    | 'environment'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isLive'
-    | 'requestCount'
+    | 'isCurrent'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'rollbackAvailable'
     | 'updatedAt'
     | 'validationDigest'
-    | 'version';
+    | 'version'
+    | 'wasmDigest';
 
   export interface Links {
     readonly backendServices: BackendService.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,9 +60,9 @@ export namespace GatewayDeployment {
     /**
      *   property status: active
      *
-     *   display name: 'DeploymentId'
+     *   display name: 'DeploymentRegion'
      */
-    readonly deploymentId: $PropType['string'] | undefined;
+    readonly deploymentRegion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,12 +78,6 @@ export namespace GatewayDeployment {
     /**
      *   property status: active
      *
-     *   display name: 'Environment'
-     */
-    readonly environment: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -87,15 +90,27 @@ export namespace GatewayDeployment {
     /**
      *   property status: active
      *
-     *   display name: 'IsLive'
+     *   display name: 'IsCurrent'
      */
-    readonly isLive: $PropType['boolean'] | undefined;
+    readonly isCurrent: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly requestCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RollbackAvailable'
+     */
+    readonly rollbackAvailable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -114,6 +129,12 @@ export namespace GatewayDeployment {
      *   display name: 'Version'
      */
     readonly version: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WasmDigest'
+     */
+    readonly wasmDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,7 +165,7 @@ export interface GatewayDeployment extends $ObjectTypeDefinition {
     strictProps: GatewayDeployment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GatewayDeployment';
-    description: 'A Cloudflare Worker deployment instance of the agent gateway application.';
+    description: 'A versioned deployment artifact of the agent gateway worker, tracking release lifecycle and provenance.';
     displayName: 'Gateway Deployment';
     icon: {
       type: 'blueprint';
@@ -153,10 +174,10 @@ export interface GatewayDeployment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       backendServices: $ObjectMetadata.Link<BackendService, true>;
@@ -165,6 +186,12 @@ export interface GatewayDeployment extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,9 +207,9 @@ export interface GatewayDeployment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeploymentId'
+       *   display name: 'DeploymentRegion'
        */
-      deploymentId: $PropertyDef<'string', 'nullable', 'single'>;
+      deploymentRegion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,12 +225,6 @@ export interface GatewayDeployment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Environment'
-       */
-      environment: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -216,15 +237,27 @@ export interface GatewayDeployment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsLive'
+       *   display name: 'IsCurrent'
        */
-      isLive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isCurrent: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestCount'
+       *   display name: 'OntologyVerificationState'
        */
-      requestCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RollbackAvailable'
+       */
+      rollbackAvailable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,6 +276,12 @@ export interface GatewayDeployment extends $ObjectTypeDefinition {
        *   display name: 'Version'
        */
       version: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WasmDigest'
+       */
+      wasmDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.GatewayDeployment';
     status: 'ACTIVE';

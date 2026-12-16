@@ -2,7 +2,7 @@
   "actionTypes": {
     "deactivate-tool-endpoint": {
       "apiName": "deactivate-tool-endpoint",
-      "description": "Mark a tool endpoint as inactive, preventing further invocations while preserving its registration record.",
+      "description": "Deactivates a tool endpoint so it is no longer discoverable or routable, preventing further tool invocations.",
       "displayName": "Deactivate Tool Endpoint",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -118,12 +127,12 @@
             }
           }
         },
-        "inputSchema": {
+        "inputSchemaHash": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "InputSchema",
+          "displayName": "InputSchemaHash",
           "required": false,
           "typeClasses": []
         },
@@ -136,12 +145,30 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "registeredAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -178,7 +205,7 @@
     },
     "deploy-gateway-version": {
       "apiName": "deploy-gateway-version",
-      "description": "Create a new deployment record for the agent gateway and mark it as live, replacing the previous active deployment.",
+      "description": "Deploys a new version of the agent gateway worker, updating the WASM artifact and routing configuration.",
       "displayName": "Deploy Gateway Version",
       "operations": [
         {
@@ -187,6 +214,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -202,16 +238,16 @@
           },
           "description": "",
           "displayName": "DeployedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "deploymentId": {
+        "deploymentRegion": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DeploymentId",
-          "required": true,
+          "displayName": "DeploymentRegion",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -229,15 +265,6 @@
           },
           "description": "",
           "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "environment": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Environment",
           "required": true,
           "typeClasses": []
         },
@@ -303,21 +330,39 @@
             }
           }
         },
-        "isLive": {
+        "isCurrent": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsLive",
+          "displayName": "IsCurrent",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "requestCount": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RequestCount",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "rollbackAvailable": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "RollbackAvailable",
           "required": false,
           "typeClasses": []
         },
@@ -347,6 +392,15 @@
           "displayName": "Version",
           "required": true,
           "typeClasses": []
+        },
+        "wasmDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "WasmDigest",
+          "required": false,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.deploy-gateway-version",
@@ -354,7 +408,7 @@
     },
     "flag-errored-message": {
       "apiName": "flag-errored-message",
-      "description": "Flag an MCP message as an error for diagnostic review and potential retry.",
+      "description": "Flags an MCP message as errored, recording the error code and triggering diagnostic review.",
       "displayName": "Flag Errored Message",
       "operations": [
         {
@@ -363,21 +417,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "direction": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Direction",
           "required": true,
           "typeClasses": []
         },
@@ -397,6 +451,15 @@
           "description": "",
           "displayName": "EntityId",
           "required": true,
+          "typeClasses": []
+        },
+        "errorCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ErrorCode",
+          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -461,13 +524,13 @@
             }
           }
         },
-        "isError": {
+        "isErrored": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsError",
-          "required": false,
+          "displayName": "IsErrored",
+          "required": true,
           "typeClasses": []
         },
         "messageType": {
@@ -479,6 +542,15 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "payloadSizeBytes": {
           "dataType": {
             "type": "integer"
@@ -488,12 +560,30 @@
           "required": true,
           "typeClasses": []
         },
-        "sentAt": {
+        "receivedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "SentAt",
+          "displayName": "ReceivedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "routedToServiceId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RoutedToServiceId",
           "required": false,
           "typeClasses": []
         },
@@ -521,7 +611,7 @@
     },
     "promote-backend-service": {
       "apiName": "promote-backend-service",
-      "description": "Mark a backend service as healthy and eligible to receive routed MCP tool calls.",
+      "description": "Promotes a backend service to active routing status, enabling it to receive MCP tool call requests from the gateway.",
       "displayName": "Promote Backend Service",
       "operations": [
         {
@@ -530,12 +620,12 @@
         }
       ],
       "parameters": {
-        "avgLatencyMs": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AvgLatencyMs",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -554,15 +644,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "endpointUrl": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EndpointUrl",
           "required": true,
           "typeClasses": []
         },
@@ -637,39 +718,75 @@
             }
           }
         },
-        "isHealthy": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsHealthy",
-          "required": false,
-          "typeClasses": []
-        },
-        "lastHealthCheckAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastHealthCheckAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "serviceId": {
+        "healthCheckUrl": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ServiceId",
+          "displayName": "HealthCheckUrl",
+          "required": false,
+          "typeClasses": []
+        },
+        "isPromoted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsPromoted",
           "required": true,
           "typeClasses": []
         },
-        "supportedToolCount": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SupportedToolCount",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "promotedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "PromotedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "responseTimeMs": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ResponseTimeMs",
+          "required": false,
+          "typeClasses": []
+        },
+        "serviceName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ServiceName",
+          "required": true,
+          "typeClasses": []
+        },
+        "serviceUrl": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ServiceUrl",
           "required": true,
           "typeClasses": []
         },
@@ -697,7 +814,7 @@
     },
     "register-tool-endpoint": {
       "apiName": "register-tool-endpoint",
-      "description": "Register a new MCP tool endpoint in the gateway's tool catalog, making it discoverable by AI agents.",
+      "description": "Registers a new MCP tool endpoint with the gateway, making it discoverable via tools/list and routable via tools/call.",
       "displayName": "Register Tool Endpoint",
       "operations": [
         {
@@ -706,6 +823,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -813,12 +939,12 @@
             }
           }
         },
-        "inputSchema": {
+        "inputSchemaHash": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "InputSchema",
+          "displayName": "InputSchemaHash",
           "required": false,
           "typeClasses": []
         },
@@ -831,12 +957,30 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "registeredAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -873,7 +1017,7 @@
     },
     "terminate-agent-session": {
       "apiName": "terminate-agent-session",
-      "description": "Close an active agent session, releasing resources and recording final session metrics.",
+      "description": "Terminates an active agent session, invalidating the session token and preventing further tool invocations.",
       "displayName": "Terminate Agent Session",
       "operations": [
         {
@@ -882,13 +1026,22 @@
         }
       ],
       "parameters": {
-        "agentId": {
+        "agentDid": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AgentId",
+          "displayName": "AgentDid",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -897,15 +1050,6 @@
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "discoveredToolCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "DiscoveredToolCount",
           "required": true,
           "typeClasses": []
         },
@@ -989,15 +1133,6 @@
             }
           }
         },
-        "invocationCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "InvocationCount",
-          "required": false,
-          "typeClasses": []
-        },
         "isActive": {
           "dataType": {
             "type": "boolean"
@@ -1007,12 +1142,39 @@
           "required": false,
           "typeClasses": []
         },
-        "protocolVersion": {
+        "lastActivityAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastActivityAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProtocolVersion",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sessionToken": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SessionToken",
           "required": true,
           "typeClasses": []
         },
@@ -1022,6 +1184,15 @@
           },
           "description": "",
           "displayName": "StartedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "toolCallCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ToolCallCount",
           "required": false,
           "typeClasses": []
         },
@@ -1050,117 +1221,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for network-awai/app-agentgateway under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AgentSession": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1172,16 +1335,16 @@
           "apiName": "toolEndpoints",
           "cardinality": "MANY",
           "displayName": "toolEndpoints",
-          "linkTypeRid": "ri.AgentSession.session-uses-tool.McpToolEndpoint",
+          "linkTypeRid": "ri.AgentSession.session-tool-endpoint.McpToolEndpoint",
           "objectTypeApiName": "McpToolEndpoint",
           "status": "ACTIVE"
         },
         {
-          "apiName": "requests",
+          "apiName": "messages",
           "cardinality": "MANY",
-          "displayName": "requests",
-          "linkTypeRid": "ri.AgentSession.session-sends-request.XrpcRequest",
-          "objectTypeApiName": "XrpcRequest",
+          "displayName": "messages",
+          "linkTypeRid": "ri.AgentSession.session-mcp-message.McpMessage",
+          "objectTypeApiName": "McpMessage",
           "status": "ACTIVE"
         }
       ],
@@ -1189,7 +1352,7 @@
         "aliases": [],
         "apiName": "AgentSession",
         "datasources": [],
-        "description": "A session representing an AI agent's connection to the gateway, tracking its tool discovery and invocation state.",
+        "description": "An active session representing an AI agent's connection to the gateway for tool discovery and invocation.",
         "displayName": "Agent Session",
         "icon": {
           "color": "#2D72D2",
@@ -1199,12 +1362,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "agentId": {
+          "agentDid": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AgentId",
-            "rid": "ri.AgentSession.agentId",
+            "displayName": "AgentDid",
+            "rid": "ri.AgentSession.agentDid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AgentSession.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1217,18 +1392,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.AgentSession.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "discoveredToolCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "DiscoveredToolCount",
-            "rid": "ri.AgentSession.discoveredToolCount",
             "status": {
               "type": "active"
             },
@@ -1283,18 +1446,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "invocationCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "InvocationCount",
-            "rid": "ri.AgentSession.invocationCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "isActive": {
             "dataType": {
               "type": "boolean"
@@ -1307,12 +1458,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "protocolVersion": {
+          "lastActivityAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastActivityAt",
+            "rid": "ri.AgentSession.lastActivityAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProtocolVersion",
-            "rid": "ri.AgentSession.protocolVersion",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AgentSession.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AgentSession.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionToken": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SessionToken",
+            "rid": "ri.AgentSession.sessionToken",
             "status": {
               "type": "active"
             },
@@ -1325,6 +1512,18 @@
             },
             "displayName": "StartedAt",
             "rid": "ri.AgentSession.startedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "toolCallCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ToolCallCount",
+            "rid": "ri.AgentSession.toolCallCount",
             "status": {
               "type": "active"
             },
@@ -1365,7 +1564,7 @@
     "BackendService": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1378,7 +1577,7 @@
           "cardinality": "ONE",
           "displayName": "toolEndpoints",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.McpToolEndpoint.tool-routed-to-service.BackendService",
+          "linkTypeRid": "ri.McpToolEndpoint.endpoint-backend-service.BackendService",
           "objectTypeApiName": "McpToolEndpoint",
           "status": "ACTIVE"
         },
@@ -1387,7 +1586,7 @@
           "cardinality": "ONE",
           "displayName": "deployments",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GatewayDeployment.deployment-hosts-service.BackendService",
+          "linkTypeRid": "ri.GatewayDeployment.deployment-backend-service.BackendService",
           "objectTypeApiName": "GatewayDeployment",
           "status": "ACTIVE"
         }
@@ -1396,7 +1595,7 @@
         "aliases": [],
         "apiName": "BackendService",
         "datasources": [],
-        "description": "A downstream service that the gateway routes MCP tool calls to for execution.",
+        "description": "A downstream service that provides tool implementations and is eligible for promotion to active routing.",
         "displayName": "Backend Service",
         "icon": {
           "color": "#2D72D2",
@@ -1406,12 +1605,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "avgLatencyMs": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "AvgLatencyMs",
-            "rid": "ri.BackendService.avgLatencyMs",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BackendService.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1436,18 +1635,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.BackendService.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "endpointUrl": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EndpointUrl",
-            "rid": "ri.BackendService.endpointUrl",
             "status": {
               "type": "active"
             },
@@ -1490,48 +1677,96 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isHealthy": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsHealthy",
-            "rid": "ri.BackendService.isHealthy",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastHealthCheckAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastHealthCheckAt",
-            "rid": "ri.BackendService.lastHealthCheckAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "serviceId": {
+          "healthCheckUrl": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ServiceId",
-            "rid": "ri.BackendService.serviceId",
+            "displayName": "HealthCheckUrl",
+            "rid": "ri.BackendService.healthCheckUrl",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "supportedToolCount": {
+          "isPromoted": {
             "dataType": {
-              "type": "integer"
+              "type": "boolean"
             },
-            "displayName": "SupportedToolCount",
-            "rid": "ri.BackendService.supportedToolCount",
+            "displayName": "IsPromoted",
+            "rid": "ri.BackendService.isPromoted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BackendService.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "promotedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "PromotedAt",
+            "rid": "ri.BackendService.promotedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BackendService.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "responseTimeMs": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ResponseTimeMs",
+            "rid": "ri.BackendService.responseTimeMs",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "serviceName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ServiceName",
+            "rid": "ri.BackendService.serviceName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "serviceUrl": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ServiceUrl",
+            "rid": "ri.BackendService.serviceUrl",
             "status": {
               "type": "active"
             },
@@ -1572,7 +1807,7 @@
     "GatewayDeployment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1584,7 +1819,7 @@
           "apiName": "backendServices",
           "cardinality": "MANY",
           "displayName": "backendServices",
-          "linkTypeRid": "ri.GatewayDeployment.deployment-hosts-service.BackendService",
+          "linkTypeRid": "ri.GatewayDeployment.deployment-backend-service.BackendService",
           "objectTypeApiName": "BackendService",
           "status": "ACTIVE"
         }
@@ -1593,7 +1828,7 @@
         "aliases": [],
         "apiName": "GatewayDeployment",
         "datasources": [],
-        "description": "A Cloudflare Worker deployment instance of the agent gateway application.",
+        "description": "A versioned deployment artifact of the agent gateway worker, tracking release lifecycle and provenance.",
         "displayName": "Gateway Deployment",
         "icon": {
           "color": "#2D72D2",
@@ -1603,6 +1838,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GatewayDeployment.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1627,12 +1874,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "deploymentId": {
+          "deploymentRegion": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DeploymentId",
-            "rid": "ri.GatewayDeployment.deploymentId",
+            "displayName": "DeploymentRegion",
+            "rid": "ri.GatewayDeployment.deploymentRegion",
             "status": {
               "type": "active"
             },
@@ -1663,18 +1910,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "environment": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Environment",
-            "rid": "ri.GatewayDeployment.environment",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1699,24 +1934,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isLive": {
+          "isCurrent": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsLive",
-            "rid": "ri.GatewayDeployment.isLive",
+            "displayName": "IsCurrent",
+            "rid": "ri.GatewayDeployment.isCurrent",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requestCount": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "RequestCount",
-            "rid": "ri.GatewayDeployment.requestCount",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GatewayDeployment.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GatewayDeployment.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rollbackAvailable": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "RollbackAvailable",
+            "rid": "ri.GatewayDeployment.rollbackAvailable",
             "status": {
               "type": "active"
             },
@@ -1758,6 +2017,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "wasmDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "WasmDigest",
+            "rid": "ri.GatewayDeployment.wasmDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.GatewayDeployment",
@@ -1769,7 +2040,7 @@
     "McpMessage": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1778,12 +2049,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "requests",
-          "cardinality": "ONE",
-          "displayName": "requests",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.XrpcRequest.request-carries-message.McpMessage",
+          "apiName": "xrpcRequests",
+          "cardinality": "MANY",
+          "displayName": "xrpcRequests",
+          "linkTypeRid": "ri.McpMessage.message-xrpc-request.XrpcRequest",
           "objectTypeApiName": "XrpcRequest",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "sessions",
+          "cardinality": "ONE",
+          "displayName": "sessions",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.AgentSession.session-mcp-message.McpMessage",
+          "objectTypeApiName": "AgentSession",
           "status": "ACTIVE"
         }
       ],
@@ -1791,7 +2070,7 @@
         "aliases": [],
         "apiName": "McpMessage",
         "datasources": [],
-        "description": "A single MCP protocol message (JSON-RPC 2.0) exchanged between an agent and the gateway.",
+        "description": "A JSON-RPC 2.0 message exchanged over the MCP protocol, representing individual tool calls, tool listings, or protocol handshakes.",
         "displayName": "MCP Message",
         "icon": {
           "color": "#2D72D2",
@@ -1801,24 +2080,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.McpMessage.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.McpMessage.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "direction": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "Direction",
-            "rid": "ri.McpMessage.direction",
+            "displayName": "CreatedAt",
+            "rid": "ri.McpMessage.createdAt",
             "status": {
               "type": "active"
             },
@@ -1849,6 +2128,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "errorCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ErrorCode",
+            "rid": "ri.McpMessage.errorCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1873,12 +2164,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isError": {
+          "isErrored": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsError",
-            "rid": "ri.McpMessage.isError",
+            "displayName": "IsErrored",
+            "rid": "ri.McpMessage.isErrored",
             "status": {
               "type": "active"
             },
@@ -1897,6 +2188,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.McpMessage.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "payloadSizeBytes": {
             "dataType": {
               "type": "integer"
@@ -1909,12 +2212,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sentAt": {
+          "receivedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "SentAt",
-            "rid": "ri.McpMessage.sentAt",
+            "displayName": "ReceivedAt",
+            "rid": "ri.McpMessage.receivedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.McpMessage.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "routedToServiceId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RoutedToServiceId",
+            "rid": "ri.McpMessage.routedToServiceId",
             "status": {
               "type": "active"
             },
@@ -1955,7 +2282,7 @@
     "McpToolEndpoint": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1968,7 +2295,7 @@
           "cardinality": "ONE",
           "displayName": "sessions",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AgentSession.session-uses-tool.McpToolEndpoint",
+          "linkTypeRid": "ri.AgentSession.session-tool-endpoint.McpToolEndpoint",
           "objectTypeApiName": "AgentSession",
           "status": "ACTIVE"
         },
@@ -1976,8 +2303,26 @@
           "apiName": "backendServices",
           "cardinality": "MANY",
           "displayName": "backendServices",
-          "linkTypeRid": "ri.McpToolEndpoint.tool-routed-to-service.BackendService",
+          "linkTypeRid": "ri.McpToolEndpoint.endpoint-backend-service.BackendService",
           "objectTypeApiName": "BackendService",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.agent-gateway-mcp-router-to-repository-anchor.McpToolEndpoint",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.agent-gateway-mcp-router-to-canonical-parent.McpToolEndpoint",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1985,7 +2330,7 @@
         "aliases": [],
         "apiName": "McpToolEndpoint",
         "datasources": [],
-        "description": "A registered MCP tool endpoint that AI agents can discover and invoke through the gateway.",
+        "description": "A registered MCP tool endpoint discoverable by AI agents through the gateway's tools/list interface.",
         "displayName": "MCP Tool Endpoint",
         "icon": {
           "color": "#2D72D2",
@@ -1995,6 +2340,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.McpToolEndpoint.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2079,12 +2436,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "inputSchema": {
+          "inputSchemaHash": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "InputSchema",
-            "rid": "ri.McpToolEndpoint.inputSchema",
+            "displayName": "InputSchemaHash",
+            "rid": "ri.McpToolEndpoint.inputSchemaHash",
             "status": {
               "type": "active"
             },
@@ -2103,12 +2460,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.McpToolEndpoint.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "registeredAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "RegisteredAt",
             "rid": "ri.McpToolEndpoint.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.McpToolEndpoint.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2161,7 +2542,7 @@
     "XrpcRequest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2171,19 +2552,11 @@
       "linkTypes": [
         {
           "apiName": "messages",
-          "cardinality": "MANY",
-          "displayName": "messages",
-          "linkTypeRid": "ri.XrpcRequest.request-carries-message.McpMessage",
-          "objectTypeApiName": "McpMessage",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "sessions",
           "cardinality": "ONE",
-          "displayName": "sessions",
+          "displayName": "messages",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AgentSession.session-sends-request.XrpcRequest",
-          "objectTypeApiName": "AgentSession",
+          "linkTypeRid": "ri.McpMessage.message-xrpc-request.XrpcRequest",
+          "objectTypeApiName": "McpMessage",
           "status": "ACTIVE"
         }
       ],
@@ -2191,7 +2564,7 @@
         "aliases": [],
         "apiName": "XrpcRequest",
         "datasources": [],
-        "description": "An AT Protocol XRPC request routed through the gateway, representing the transport layer for MCP messages.",
+        "description": "An individual AT Protocol XRPC request processed by the gateway, representing the transport layer for MCP operations.",
         "displayName": "XRPC Request",
         "icon": {
           "color": "#2D72D2",
@@ -2201,6 +2574,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.XrpcRequest.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2261,12 +2646,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSuccessful": {
+          "latencyMs": {
             "dataType": {
-              "type": "boolean"
+              "type": "double"
             },
-            "displayName": "IsSuccessful",
-            "rid": "ri.XrpcRequest.isSuccessful",
+            "displayName": "LatencyMs",
+            "rid": "ri.XrpcRequest.latencyMs",
             "status": {
               "type": "active"
             },
@@ -2285,36 +2670,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "payloadSizeBytes": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "PayloadSizeBytes",
-            "rid": "ri.XrpcRequest.payloadSizeBytes",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.XrpcRequest.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "receivedAt": {
+          "processedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ReceivedAt",
-            "rid": "ri.XrpcRequest.receivedAt",
+            "displayName": "ProcessedAt",
+            "rid": "ri.XrpcRequest.processedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "responseTimeMs": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ResponseTimeMs",
-            "rid": "ri.XrpcRequest.responseTimeMs",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.XrpcRequest.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "requestSizeBytes": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RequestSizeBytes",
+            "rid": "ri.XrpcRequest.requestSizeBytes",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "responseSizeBytes": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ResponseSizeBytes",
+            "rid": "ri.XrpcRequest.responseSizeBytes",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.XrpcRequest.status",
             "status": {
               "type": "active"
             },
@@ -2351,54 +2772,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "agentGatewayMcpRouterGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "agentGatewayMcpRouterGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.agent-gateway-mcp-router-to-repository-anchor.McpToolEndpoint",
+          "objectTypeApiName": "McpToolEndpoint",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "agentGatewayMcpRouterDomainItems",
+          "cardinality": "MANY",
+          "displayName": "agentGatewayMcpRouterDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.agent-gateway-mcp-router-to-canonical-parent.McpToolEndpoint",
+          "objectTypeApiName": "McpToolEndpoint",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "networkAwaiAppAgentgateway",
-    "description": "Ontology for the application-level MCP router that bridges AI agents to etzhayyim ecosystem tools via AT Protocol XRPC and JSON-RPC 2.0.",
-    "displayName": "Agent Gateway MCP Ontology",
+    "description": "Application-level MCP router ontology for the etzhayyim AI Agent Gateway, governing tool endpoint registration, agent session lifecycle, XRPC request routing, and backend service promotion across the",
+    "displayName": "Agent Gateway MCP Router Ontology",
     "rid": "ri.ontology.main.ontology.network-awai-app-agentgateway-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

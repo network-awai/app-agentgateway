@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { XrpcRequest } from './XrpcRequest.js';
+import type { AgentSession } from './AgentSession.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +18,41 @@ import type {
 
 export namespace McpMessage {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'direction'
     | 'egressPermitted'
     | 'entityId'
+    | 'errorCode'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isError'
+    | 'isErrored'
     | 'messageType'
+    | 'ontologyVerificationState'
     | 'payloadSizeBytes'
-    | 'sentAt'
+    | 'receivedAt'
+    | 'repositoryAnchorId'
+    | 'routedToServiceId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly requests: $SingleLinkAccessor<XrpcRequest>;
+    readonly sessions: $SingleLinkAccessor<AgentSession>;
+    readonly xrpcRequests: XrpcRequest.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Direction'
+     *   display name: 'CreatedAt'
      */
-    readonly direction: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -62,6 +68,12 @@ export namespace McpMessage {
     /**
      *   property status: active
      *
+     *   display name: 'ErrorCode'
+     */
+    readonly errorCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,9 +86,9 @@ export namespace McpMessage {
     /**
      *   property status: active
      *
-     *   display name: 'IsError'
+     *   display name: 'IsErrored'
      */
-    readonly isError: $PropType['boolean'] | undefined;
+    readonly isErrored: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +98,33 @@ export namespace McpMessage {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PayloadSizeBytes'
      */
     readonly payloadSizeBytes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SentAt'
+     *   display name: 'ReceivedAt'
      */
-    readonly sentAt: $PropType['timestamp'] | undefined;
+    readonly receivedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RoutedToServiceId'
+     */
+    readonly routedToServiceId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +167,7 @@ export interface McpMessage extends $ObjectTypeDefinition {
     strictProps: McpMessage.StrictProps;
     requiredProps: 'entityId';
     apiName: 'McpMessage';
-    description: 'A single MCP protocol message (JSON-RPC 2.0) exchanged between an agent and the gateway.';
+    description: 'A JSON-RPC 2.0 message exchanged over the MCP protocol, representing individual tool calls, tool listings, or protocol handshakes.';
     displayName: 'MCP Message';
     icon: {
       type: 'blueprint';
@@ -146,13 +176,14 @@ export interface McpMessage extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      requests: $ObjectMetadata.Link<XrpcRequest, false>;
+      sessions: $ObjectMetadata.Link<AgentSession, false>;
+      xrpcRequests: $ObjectMetadata.Link<XrpcRequest, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +192,15 @@ export interface McpMessage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Direction'
+       *   display name: 'CreatedAt'
        */
-      direction: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,6 +216,12 @@ export interface McpMessage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ErrorCode'
+       */
+      errorCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,9 +234,9 @@ export interface McpMessage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsError'
+       *   display name: 'IsErrored'
        */
-      isError: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isErrored: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +246,33 @@ export interface McpMessage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PayloadSizeBytes'
        */
       payloadSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SentAt'
+       *   display name: 'ReceivedAt'
        */
-      sentAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receivedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RoutedToServiceId'
+       */
+      routedToServiceId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

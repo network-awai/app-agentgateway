@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deployGatewayVersion {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -20,13 +26,13 @@ export namespace deployGatewayVersion {
     deployedAt: {
       displayName: 'DeployedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
-    deploymentId: {
-      displayName: 'DeploymentId';
+    deploymentRegion: {
+      displayName: 'DeploymentRegion';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     egressPermitted: {
@@ -37,12 +43,6 @@ export namespace deployGatewayVersion {
     };
     entityId: {
       displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    environment: {
-      displayName: 'Environment';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,17 +59,29 @@ export namespace deployGatewayVersion {
       nullable: false;
       type: 'string';
     };
-    isLive: {
-      displayName: 'IsLive';
+    isCurrent: {
+      displayName: 'IsCurrent';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    rollbackAvailable: {
+      displayName: 'RollbackAvailable';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
-    };
-    requestCount: {
-      displayName: 'RequestCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -89,43 +101,55 @@ export namespace deployGatewayVersion {
       nullable: false;
       type: 'string';
     };
+    wasmDigest: {
+      displayName: 'WasmDigest';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
   };
 
   /**
-   * Create a new deployment record for the agent gateway and mark it as live, replacing the previous active deployment.
+   * Deploys a new version of the agent gateway worker, updating the WASM artifact and routing configuration.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly deployedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly deployedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly deploymentId: ActionParam.PrimitiveType<'string'>;
+    readonly deploymentRegion?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly environment: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isLive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isCurrent: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly requestCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly rollbackAvailable?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly version: ActionParam.PrimitiveType<'string'>;
+
+    readonly wasmDigest?: ActionParam.PrimitiveType<'string'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a new deployment record for the agent gateway and mark it as live, replacing the previous active deployment.
+     * Deploys a new version of the agent gateway worker, updating the WASM artifact and routing configuration.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deployGatewayVersion.Params,
@@ -140,30 +164,33 @@ export namespace deployGatewayVersion {
 }
 
 /**
- * Create a new deployment record for the agent gateway and mark it as live, replacing the previous active deployment.
+ * Deploys a new version of the agent gateway worker, updating the WASM artifact and routing configuration.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [deployedAt]
- * @param {ActionParam.PrimitiveType<"string">} deploymentId
+ * @param {ActionParam.PrimitiveType<"timestamp">} deployedAt
+ * @param {ActionParam.PrimitiveType<"string">} [deploymentRegion]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"string">} environment
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isLive]
- * @param {ActionParam.PrimitiveType<"integer">} [requestCount]
+ * @param {ActionParam.PrimitiveType<"boolean">} isCurrent
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [rollbackAvailable]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"string">} version
+ * @param {ActionParam.PrimitiveType<"string">} [wasmDigest]
  */
 export interface deployGatewayVersion extends ActionDefinition<deployGatewayVersion.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deployGatewayVersion';
-    description: 'Create a new deployment record for the agent gateway and mark it as live, replacing the previous active deployment.';
+    description: 'Deploys a new version of the agent gateway worker, updating the WASM artifact and routing configuration.';
     displayName: 'Deploy Gateway Version';
     modifiedEntities: {
       GatewayDeployment: {

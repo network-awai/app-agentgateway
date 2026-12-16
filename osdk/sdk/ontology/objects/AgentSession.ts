@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { McpToolEndpoint } from './McpToolEndpoint.js';
-import type { XrpcRequest } from './XrpcRequest.js';
+import type { McpMessage } from './McpMessage.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,22 +18,25 @@ import type {
 
 export namespace AgentSession {
   export type PropertyKeys =
-    | 'agentId'
+    | 'agentDid'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'discoveredToolCount'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'invocationCount'
     | 'isActive'
-    | 'protocolVersion'
+    | 'lastActivityAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sessionToken'
     | 'startedAt'
+    | 'toolCallCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly requests: XrpcRequest.ObjectSet;
+    readonly messages: McpMessage.ObjectSet;
     readonly toolEndpoints: McpToolEndpoint.ObjectSet;
   }
 
@@ -41,21 +44,21 @@ export namespace AgentSession {
     /**
      *   property status: active
      *
-     *   display name: 'AgentId'
+     *   display name: 'AgentDid'
      */
-    readonly agentId: $PropType['string'] | undefined;
+    readonly agentDid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DiscoveredToolCount'
-     */
-    readonly discoveredToolCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +86,45 @@ export namespace AgentSession {
     /**
      *   property status: active
      *
-     *   display name: 'InvocationCount'
-     */
-    readonly invocationCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'IsActive'
      */
     readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProtocolVersion'
+     *   display name: 'LastActivityAt'
      */
-    readonly protocolVersion: $PropType['string'] | undefined;
+    readonly lastActivityAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SessionToken'
+     */
+    readonly sessionToken: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'StartedAt'
      */
     readonly startedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ToolCallCount'
+     */
+    readonly toolCallCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +167,7 @@ export interface AgentSession extends $ObjectTypeDefinition {
     strictProps: AgentSession.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AgentSession';
-    description: "A session representing an AI agent's connection to the gateway, tracking its tool discovery and invocation state.";
+    description: "An active session representing an AI agent's connection to the gateway for tool discovery and invocation.";
     displayName: 'Agent Session';
     icon: {
       type: 'blueprint';
@@ -155,13 +176,13 @@ export interface AgentSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      requests: $ObjectMetadata.Link<XrpcRequest, true>;
+      messages: $ObjectMetadata.Link<McpMessage, true>;
       toolEndpoints: $ObjectMetadata.Link<McpToolEndpoint, true>;
     };
     pluralDisplayName: '';
@@ -171,21 +192,21 @@ export interface AgentSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AgentId'
+       *   display name: 'AgentDid'
        */
-      agentId: $PropertyDef<'string', 'nullable', 'single'>;
+      agentDid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DiscoveredToolCount'
-       */
-      discoveredToolCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +234,45 @@ export interface AgentSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InvocationCount'
-       */
-      invocationCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'IsActive'
        */
       isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProtocolVersion'
+       *   display name: 'LastActivityAt'
        */
-      protocolVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      lastActivityAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SessionToken'
+       */
+      sessionToken: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'StartedAt'
        */
       startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ToolCallCount'
+       */
+      toolCallCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
