@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for network-awai/app-agentgateway under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objMcpToolEndpoint = defineObject({
   apiName: "McpToolEndpoint",
   displayName: "MCP Tool Endpoint",
   pluralDisplayName: "MCP Tool Endpoints",
-  description: "A registered MCP tool endpoint that AI agents can discover and invoke through the gateway.",
+  description: "A registered MCP tool endpoint discoverable by AI agents through the gateway's tools/list interface.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -93,13 +137,16 @@ export const objMcpToolEndpoint = defineObject({
     toolId: str(),
     displayName: str(),
     description: str(),
-    inputSchema: str(),
+    inputSchemaHash: str(),
     isActive: bool(),
     registeredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,46 +156,25 @@ export const objAgentSession = defineObject({
   apiName: "AgentSession",
   displayName: "Agent Session",
   pluralDisplayName: "Agent Sessions",
-  description: "A session representing an AI agent's connection to the gateway, tracking its tool discovery and invocation state.",
+  description: "An active session representing an AI agent's connection to the gateway for tool discovery and invocation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    agentId: str(),
-    protocolVersion: str(),
-    discoveredToolCount: int(),
-    invocationCount: int(),
-    isActive: bool(),
+    agentDid: str(),
+    sessionToken: str(),
     startedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objXrpcRequest = defineObject({
-  apiName: "XrpcRequest",
-  displayName: "XRPC Request",
-  pluralDisplayName: "XRPC Requests",
-  description: "An AT Protocol XRPC request routed through the gateway, representing the transport layer for MCP messages.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    method: str(),
-    payloadSizeBytes: int(),
-    responseTimeMs: dbl(),
-    isSuccessful: bool(),
-    receivedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastActivityAt: ts(),
+    isActive: bool(),
+    toolCallCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -158,22 +184,25 @@ export const objBackendService = defineObject({
   apiName: "BackendService",
   displayName: "Backend Service",
   pluralDisplayName: "Backend Services",
-  description: "A downstream service that the gateway routes MCP tool calls to for execution.",
+  description: "A downstream service that provides tool implementations and is eligible for promotion to active routing.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    serviceId: str(),
-    endpointUrl: str(),
-    supportedToolCount: int(),
-    isHealthy: bool(),
-    avgLatencyMs: dbl(),
-    lastHealthCheckAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    serviceUrl: str(),
+    serviceName: str(),
+    isPromoted: bool(),
+    promotedAt: ts(),
+    healthCheckUrl: str(),
+    responseTimeMs: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -183,22 +212,53 @@ export const objGatewayDeployment = defineObject({
   apiName: "GatewayDeployment",
   displayName: "Gateway Deployment",
   pluralDisplayName: "Gateway Deployments",
-  description: "A Cloudflare Worker deployment instance of the agent gateway application.",
+  description: "A versioned deployment artifact of the agent gateway worker, tracking release lifecycle and provenance.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    deploymentId: str(),
-    environment: str(),
     version: str(),
-    isLive: bool(),
     deployedAt: ts(),
-    requestCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isCurrent: bool(),
+    wasmDigest: str(),
+    deploymentRegion: str(),
+    rollbackAvailable: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objXrpcRequest = defineObject({
+  apiName: "XrpcRequest",
+  displayName: "XRPC Request",
+  pluralDisplayName: "XRPC Requests",
+  description: "An individual AT Protocol XRPC request processed by the gateway, representing the transport layer for MCP operations.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    method: str(),
+    requestSizeBytes: int(),
+    responseSizeBytes: int(),
+    latencyMs: dbl(),
+    status: str(),
+    processedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -208,28 +268,32 @@ export const objMcpMessage = defineObject({
   apiName: "McpMessage",
   displayName: "MCP Message",
   pluralDisplayName: "MCP Messages",
-  description: "A single MCP protocol message (JSON-RPC 2.0) exchanged between an agent and the gateway.",
+  description: "A JSON-RPC 2.0 message exchanged over the MCP protocol, representing individual tool calls, tool listings, or protocol handshakes.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     messageType: str(),
-    direction: str(),
     payloadSizeBytes: int(),
-    isError: bool(),
-    sentAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isErrored: bool(),
+    errorCode: str(),
+    routedToServiceId: str(),
+    receivedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkSessionUsesTool = defineLink({
-  apiName: "sessionUsesTool",
+export const linkSessionToolEndpoint = defineLink({
+  apiName: "sessionToolEndpoint",
   one: {
     object: objAgentSession,
     metadata: {
@@ -251,8 +315,8 @@ export const linkSessionUsesTool = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkToolRoutedToService = defineLink({
-  apiName: "toolRoutedToService",
+export const linkEndpointBackendService = defineLink({
+  apiName: "endpointBackendService",
   one: {
     object: objMcpToolEndpoint,
     metadata: {
@@ -274,9 +338,18 @@ export const linkToolRoutedToService = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRequestCarriesMessage = defineLink({
-  apiName: "requestCarriesMessage",
+export const linkMessageXrpcRequest = defineLink({
+  apiName: "messageXrpcRequest",
   one: {
+    object: objMcpMessage,
+    metadata: {
+      apiName: "xrpcRequests",
+      displayName: "xrpcRequests",
+      pluralDisplayName: "xrpcRequests",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
     object: objXrpcRequest,
     metadata: {
       apiName: "messages",
@@ -285,20 +358,11 @@ export const linkRequestCarriesMessage = defineLink({
       visibility: "NORMAL",
     },
   },
-  toMany: {
-    object: objMcpMessage,
-    metadata: {
-      apiName: "requests",
-      displayName: "requests",
-      pluralDisplayName: "requests",
-      visibility: "NORMAL",
-    },
-  },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkDeploymentHostsService = defineLink({
-  apiName: "deploymentHostsService",
+export const linkDeploymentBackendService = defineLink({
+  apiName: "deploymentBackendService",
   one: {
     object: objGatewayDeployment,
     metadata: {
@@ -320,19 +384,19 @@ export const linkDeploymentHostsService = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSessionSendsRequest = defineLink({
-  apiName: "sessionSendsRequest",
+export const linkSessionMcpMessage = defineLink({
+  apiName: "sessionMcpMessage",
   one: {
     object: objAgentSession,
     metadata: {
-      apiName: "requests",
-      displayName: "requests",
-      pluralDisplayName: "requests",
+      apiName: "messages",
+      displayName: "messages",
+      pluralDisplayName: "messages",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objXrpcRequest,
+    object: objMcpMessage,
     metadata: {
       apiName: "sessions",
       displayName: "sessions",
@@ -343,11 +407,57 @@ export const linkSessionSendsRequest = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "agentGatewayMcpRouterToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "agentGatewayMcpRouterGovernedRecords",
+      displayName: "agentGatewayMcpRouterGovernedRecords",
+      pluralDisplayName: "agentGatewayMcpRouterGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMcpToolEndpoint,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "agentGatewayMcpRouterToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "agentGatewayMcpRouterDomainItems",
+      displayName: "agentGatewayMcpRouterDomainItems",
+      pluralDisplayName: "agentGatewayMcpRouterDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMcpToolEndpoint,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterToolEndpoint = defineCreateObjectAction({
   objectType: objMcpToolEndpoint,
   apiName: "register-tool-endpoint",
   displayName: "Register Tool Endpoint",
-  description: "Register a new MCP tool endpoint in the gateway's tool catalog, making it discoverable by AI agents.",
+  description: "Registers a new MCP tool endpoint with the gateway, making it discoverable via tools/list and routable via tools/call.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -366,7 +476,7 @@ export const actionDeactivateToolEndpoint = defineCreateObjectAction({
   objectType: objMcpToolEndpoint,
   apiName: "deactivate-tool-endpoint",
   displayName: "Deactivate Tool Endpoint",
-  description: "Mark a tool endpoint as inactive, preventing further invocations while preserving its registration record.",
+  description: "Deactivates a tool endpoint so it is no longer discoverable or routable, preventing further tool invocations.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -381,36 +491,17 @@ export const actionDeactivateToolEndpoint = defineCreateObjectAction({
   },
 });
 
-export const actionTerminateAgentSession = defineCreateObjectAction({
-  objectType: objAgentSession,
-  apiName: "terminate-agent-session",
-  displayName: "Terminate Agent Session",
-  description: "Close an active agent session, releasing resources and recording final session metrics.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    agentId: reqStr(),
-    protocolVersion: reqStr(),
-    discoveredToolCount: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
 export const actionPromoteBackendService = defineCreateObjectAction({
   objectType: objBackendService,
   apiName: "promote-backend-service",
   displayName: "Promote Backend Service",
-  description: "Mark a backend service as healthy and eligible to receive routed MCP tool calls.",
+  description: "Promotes a backend service to active routing status, enabling it to receive MCP tool call requests from the gateway.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    serviceId: reqStr(),
-    endpointUrl: reqStr(),
-    supportedToolCount: reqInt(),
+    serviceUrl: reqStr(),
+    serviceName: reqStr(),
+    isPromoted: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -423,13 +514,13 @@ export const actionDeployGatewayVersion = defineCreateObjectAction({
   objectType: objGatewayDeployment,
   apiName: "deploy-gateway-version",
   displayName: "Deploy Gateway Version",
-  description: "Create a new deployment record for the agent gateway and mark it as live, replacing the previous active deployment.",
+  description: "Deploys a new version of the agent gateway worker, updating the WASM artifact and routing configuration.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    deploymentId: reqStr(),
-    environment: reqStr(),
     version: reqStr(),
+    deployedAt: reqTs(),
+    isCurrent: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -442,13 +533,32 @@ export const actionFlagErroredMessage = defineCreateObjectAction({
   objectType: objMcpMessage,
   apiName: "flag-errored-message",
   displayName: "Flag Errored Message",
-  description: "Flag an MCP message as an error for diagnostic review and potential retry.",
+  description: "Flags an MCP message as errored, recording the error code and triggering diagnostic review.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     messageType: reqStr(),
-    direction: reqStr(),
     payloadSizeBytes: reqInt(),
+    isErrored: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionTerminateAgentSession = defineCreateObjectAction({
+  objectType: objAgentSession,
+  apiName: "terminate-agent-session",
+  displayName: "Terminate Agent Session",
+  description: "Terminates an active agent session, invalidating the session token and preventing further tool invocations.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    agentDid: reqStr(),
+    sessionToken: reqStr(),
+    startedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

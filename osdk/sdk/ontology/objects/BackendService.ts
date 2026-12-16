@@ -18,17 +18,20 @@ import type {
 
 export namespace BackendService {
   export type PropertyKeys =
-    | 'avgLatencyMs'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'endpointUrl'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isHealthy'
-    | 'lastHealthCheckAt'
-    | 'serviceId'
-    | 'supportedToolCount'
+    | 'healthCheckUrl'
+    | 'isPromoted'
+    | 'ontologyVerificationState'
+    | 'promotedAt'
+    | 'repositoryAnchorId'
+    | 'responseTimeMs'
+    | 'serviceName'
+    | 'serviceUrl'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -41,9 +44,9 @@ export namespace BackendService {
     /**
      *   property status: active
      *
-     *   display name: 'AvgLatencyMs'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly avgLatencyMs: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +59,6 @@ export namespace BackendService {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EndpointUrl'
-     */
-    readonly endpointUrl: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +80,51 @@ export namespace BackendService {
     /**
      *   property status: active
      *
-     *   display name: 'IsHealthy'
+     *   display name: 'HealthCheckUrl'
      */
-    readonly isHealthy: $PropType['boolean'] | undefined;
+    readonly healthCheckUrl: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastHealthCheckAt'
+     *   display name: 'IsPromoted'
      */
-    readonly lastHealthCheckAt: $PropType['timestamp'] | undefined;
+    readonly isPromoted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ServiceId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly serviceId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SupportedToolCount'
+     *   display name: 'PromotedAt'
      */
-    readonly supportedToolCount: $PropType['integer'] | undefined;
+    readonly promotedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResponseTimeMs'
+     */
+    readonly responseTimeMs: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ServiceName'
+     */
+    readonly serviceName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ServiceUrl'
+     */
+    readonly serviceUrl: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +167,7 @@ export interface BackendService extends $ObjectTypeDefinition {
     strictProps: BackendService.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BackendService';
-    description: 'A downstream service that the gateway routes MCP tool calls to for execution.';
+    description: 'A downstream service that provides tool implementations and is eligible for promotion to active routing.';
     displayName: 'Backend Service';
     icon: {
       type: 'blueprint';
@@ -155,10 +176,10 @@ export interface BackendService extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       deployments: $ObjectMetadata.Link<GatewayDeployment, false>;
@@ -171,9 +192,9 @@ export interface BackendService extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AvgLatencyMs'
+       *   display name: 'CanonicalTargetId'
        */
-      avgLatencyMs: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,12 +207,6 @@ export interface BackendService extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EndpointUrl'
-       */
-      endpointUrl: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +228,51 @@ export interface BackendService extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsHealthy'
+       *   display name: 'HealthCheckUrl'
        */
-      isHealthy: $PropertyDef<'boolean', 'nullable', 'single'>;
+      healthCheckUrl: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastHealthCheckAt'
+       *   display name: 'IsPromoted'
        */
-      lastHealthCheckAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isPromoted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ServiceId'
+       *   display name: 'OntologyVerificationState'
        */
-      serviceId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SupportedToolCount'
+       *   display name: 'PromotedAt'
        */
-      supportedToolCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      promotedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResponseTimeMs'
+       */
+      responseTimeMs: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ServiceName'
+       */
+      serviceName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ServiceUrl'
+       */
+      serviceUrl: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

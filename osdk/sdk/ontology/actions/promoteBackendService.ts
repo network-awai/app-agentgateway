@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace promoteBackendService {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    avgLatencyMs: {
-      displayName: 'AvgLatencyMs';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -28,12 +28,6 @@ export namespace promoteBackendService {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    endpointUrl: {
-      displayName: 'EndpointUrl';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     entityId: {
       displayName: 'EntityId';
@@ -53,29 +47,53 @@ export namespace promoteBackendService {
       nullable: false;
       type: 'string';
     };
-    isHealthy: {
-      displayName: 'IsHealthy';
+    healthCheckUrl: {
+      displayName: 'HealthCheckUrl';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    isPromoted: {
+      displayName: 'IsPromoted';
+      multiplicity: false;
+      nullable: false;
       type: 'boolean';
     };
-    lastHealthCheckAt: {
-      displayName: 'LastHealthCheckAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    promotedAt: {
+      displayName: 'PromotedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    serviceId: {
-      displayName: 'ServiceId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    responseTimeMs: {
+      displayName: 'ResponseTimeMs';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    serviceName: {
+      displayName: 'ServiceName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    supportedToolCount: {
-      displayName: 'SupportedToolCount';
+    serviceUrl: {
+      displayName: 'ServiceUrl';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,16 +110,14 @@ export namespace promoteBackendService {
   };
 
   /**
-   * Mark a backend service as healthy and eligible to receive routed MCP tool calls.
+   * Promotes a backend service to active routing status, enabling it to receive MCP tool call requests from the gateway.
    */
   export interface Params {
-    readonly avgLatencyMs?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly endpointUrl: ActionParam.PrimitiveType<'string'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -109,13 +125,21 @@ export namespace promoteBackendService {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isHealthy?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly healthCheckUrl?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lastHealthCheckAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isPromoted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly serviceId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly supportedToolCount: ActionParam.PrimitiveType<'integer'>;
+    readonly promotedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly responseTimeMs?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly serviceName: ActionParam.PrimitiveType<'string'>;
+
+    readonly serviceUrl: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace promoteBackendService {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a backend service as healthy and eligible to receive routed MCP tool calls.
+     * Promotes a backend service to active routing status, enabling it to receive MCP tool call requests from the gateway.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: promoteBackendService.Params,
@@ -140,30 +164,33 @@ export namespace promoteBackendService {
 }
 
 /**
- * Mark a backend service as healthy and eligible to receive routed MCP tool calls.
+ * Promotes a backend service to active routing status, enabling it to receive MCP tool call requests from the gateway.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [avgLatencyMs]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} endpointUrl
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isHealthy]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastHealthCheckAt]
- * @param {ActionParam.PrimitiveType<"string">} serviceId
- * @param {ActionParam.PrimitiveType<"integer">} supportedToolCount
+ * @param {ActionParam.PrimitiveType<"string">} [healthCheckUrl]
+ * @param {ActionParam.PrimitiveType<"boolean">} isPromoted
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [promotedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [responseTimeMs]
+ * @param {ActionParam.PrimitiveType<"string">} serviceName
+ * @param {ActionParam.PrimitiveType<"string">} serviceUrl
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface promoteBackendService extends ActionDefinition<promoteBackendService.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'promoteBackendService';
-    description: 'Mark a backend service as healthy and eligible to receive routed MCP tool calls.';
+    description: 'Promotes a backend service to active routing status, enabling it to receive MCP tool call requests from the gateway.';
     displayName: 'Promote Backend Service';
     modifiedEntities: {
       BackendService: {

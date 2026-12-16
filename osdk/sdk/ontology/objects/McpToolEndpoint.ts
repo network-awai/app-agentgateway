@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { AgentSession } from './AgentSession.js';
 import type { BackendService } from './BackendService.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,6 +20,7 @@ import type {
 
 export namespace McpToolEndpoint {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'description'
     | 'displayName'
@@ -25,19 +28,29 @@ export namespace McpToolEndpoint {
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'inputSchema'
+    | 'inputSchemaHash'
     | 'isActive'
+    | 'ontologyVerificationState'
     | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'toolId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly backendServices: BackendService.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly sessions: $SingleLinkAccessor<AgentSession>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,9 +96,9 @@ export namespace McpToolEndpoint {
     /**
      *   property status: active
      *
-     *   display name: 'InputSchema'
+     *   display name: 'InputSchemaHash'
      */
-    readonly inputSchema: $PropType['string'] | undefined;
+    readonly inputSchemaHash: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,9 +108,21 @@ export namespace McpToolEndpoint {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RegisteredAt'
      */
     readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +171,7 @@ export interface McpToolEndpoint extends $ObjectTypeDefinition {
     strictProps: McpToolEndpoint.StrictProps;
     requiredProps: 'entityId';
     apiName: 'McpToolEndpoint';
-    description: 'A registered MCP tool endpoint that AI agents can discover and invoke through the gateway.';
+    description: "A registered MCP tool endpoint discoverable by AI agents through the gateway's tools/list interface.";
     displayName: 'MCP Tool Endpoint';
     icon: {
       type: 'blueprint';
@@ -155,19 +180,27 @@ export interface McpToolEndpoint extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       backendServices: $ObjectMetadata.Link<BackendService, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       sessions: $ObjectMetadata.Link<AgentSession, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,9 +246,9 @@ export interface McpToolEndpoint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InputSchema'
+       *   display name: 'InputSchemaHash'
        */
-      inputSchema: $PropertyDef<'string', 'nullable', 'single'>;
+      inputSchemaHash: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,9 +258,21 @@ export interface McpToolEndpoint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RegisteredAt'
        */
       registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

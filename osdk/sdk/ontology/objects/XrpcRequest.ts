@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { McpMessage } from './McpMessage.js';
-import type { AgentSession } from './AgentSession.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +17,34 @@ import type {
 
 export namespace XrpcRequest {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSuccessful'
+    | 'latencyMs'
     | 'method'
-    | 'payloadSizeBytes'
-    | 'receivedAt'
-    | 'responseTimeMs'
+    | 'ontologyVerificationState'
+    | 'processedAt'
+    | 'repositoryAnchorId'
+    | 'requestSizeBytes'
+    | 'responseSizeBytes'
+    | 'status'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly messages: McpMessage.ObjectSet;
-    readonly sessions: $SingleLinkAccessor<AgentSession>;
+    readonly messages: $SingleLinkAccessor<McpMessage>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,9 +78,9 @@ export namespace XrpcRequest {
     /**
      *   property status: active
      *
-     *   display name: 'IsSuccessful'
+     *   display name: 'LatencyMs'
      */
-    readonly isSuccessful: $PropType['boolean'] | undefined;
+    readonly latencyMs: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +90,39 @@ export namespace XrpcRequest {
     /**
      *   property status: active
      *
-     *   display name: 'PayloadSizeBytes'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly payloadSizeBytes: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReceivedAt'
+     *   display name: 'ProcessedAt'
      */
-    readonly receivedAt: $PropType['timestamp'] | undefined;
+    readonly processedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResponseTimeMs'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly responseTimeMs: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RequestSizeBytes'
+     */
+    readonly requestSizeBytes: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResponseSizeBytes'
+     */
+    readonly responseSizeBytes: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Status'
+     */
+    readonly status: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +165,7 @@ export interface XrpcRequest extends $ObjectTypeDefinition {
     strictProps: XrpcRequest.StrictProps;
     requiredProps: 'entityId';
     apiName: 'XrpcRequest';
-    description: 'An AT Protocol XRPC request routed through the gateway, representing the transport layer for MCP messages.';
+    description: 'An individual AT Protocol XRPC request processed by the gateway, representing the transport layer for MCP operations.';
     displayName: 'XRPC Request';
     icon: {
       type: 'blueprint';
@@ -148,19 +174,24 @@ export interface XrpcRequest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      messages: $ObjectMetadata.Link<McpMessage, true>;
-      sessions: $ObjectMetadata.Link<AgentSession, false>;
+      messages: $ObjectMetadata.Link<McpMessage, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,9 +225,9 @@ export interface XrpcRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSuccessful'
+       *   display name: 'LatencyMs'
        */
-      isSuccessful: $PropertyDef<'boolean', 'nullable', 'single'>;
+      latencyMs: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +237,39 @@ export interface XrpcRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PayloadSizeBytes'
+       *   display name: 'OntologyVerificationState'
        */
-      payloadSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReceivedAt'
+       *   display name: 'ProcessedAt'
        */
-      receivedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      processedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResponseTimeMs'
+       *   display name: 'RepositoryAnchorId'
        */
-      responseTimeMs: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RequestSizeBytes'
+       */
+      requestSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResponseSizeBytes'
+       */
+      responseSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Status'
+       */
+      status: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace terminateAgentSession {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    agentId: {
-      displayName: 'AgentId';
+    agentDid: {
+      displayName: 'AgentDid';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -22,12 +28,6 @@ export namespace terminateAgentSession {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    discoveredToolCount: {
-      displayName: 'DiscoveredToolCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,20 +53,32 @@ export namespace terminateAgentSession {
       nullable: false;
       type: 'string';
     };
-    invocationCount: {
-      displayName: 'InvocationCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
     isActive: {
       displayName: 'IsActive';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    protocolVersion: {
-      displayName: 'ProtocolVersion';
+    lastActivityAt: {
+      displayName: 'LastActivityAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sessionToken: {
+      displayName: 'SessionToken';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -74,8 +86,14 @@ export namespace terminateAgentSession {
     startedAt: {
       displayName: 'StartedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
+    };
+    toolCallCount: {
+      displayName: 'ToolCallCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,14 +110,14 @@ export namespace terminateAgentSession {
   };
 
   /**
-   * Close an active agent session, releasing resources and recording final session metrics.
+   * Terminates an active agent session, invalidating the session token and preventing further tool invocations.
    */
   export interface Params {
-    readonly agentId: ActionParam.PrimitiveType<'string'>;
+    readonly agentDid: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly discoveredToolCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -109,13 +127,19 @@ export namespace terminateAgentSession {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly invocationCount?: ActionParam.PrimitiveType<'integer'> | null;
-
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly protocolVersion: ActionParam.PrimitiveType<'string'>;
+    readonly lastActivityAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sessionToken: ActionParam.PrimitiveType<'string'>;
+
+    readonly startedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly toolCallCount?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace terminateAgentSession {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Close an active agent session, releasing resources and recording final session metrics.
+     * Terminates an active agent session, invalidating the session token and preventing further tool invocations.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: terminateAgentSession.Params,
@@ -140,30 +164,33 @@ export namespace terminateAgentSession {
 }
 
 /**
- * Close an active agent session, releasing resources and recording final session metrics.
+ * Terminates an active agent session, invalidating the session token and preventing further tool invocations.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} agentId
+ * @param {ActionParam.PrimitiveType<"string">} agentDid
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} discoveredToolCount
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} [invocationCount]
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} protocolVersion
- * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastActivityAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sessionToken
+ * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
+ * @param {ActionParam.PrimitiveType<"integer">} [toolCallCount]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface terminateAgentSession extends ActionDefinition<terminateAgentSession.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'terminateAgentSession';
-    description: 'Close an active agent session, releasing resources and recording final session metrics.';
+    description: 'Terminates an active agent session, invalidating the session token and preventing further tool invocations.';
     displayName: 'Terminate Agent Session';
     modifiedEntities: {
       AgentSession: {

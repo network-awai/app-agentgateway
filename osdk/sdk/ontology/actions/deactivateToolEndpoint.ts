@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deactivateToolEndpoint {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,8 +59,8 @@ export namespace deactivateToolEndpoint {
       nullable: false;
       type: 'string';
     };
-    inputSchema: {
-      displayName: 'InputSchema';
+    inputSchemaHash: {
+      displayName: 'InputSchemaHash';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -65,11 +71,23 @@ export namespace deactivateToolEndpoint {
       nullable: true;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     registeredAt: {
       displayName: 'RegisteredAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     toolId: {
       displayName: 'ToolId';
@@ -92,9 +110,11 @@ export namespace deactivateToolEndpoint {
   };
 
   /**
-   * Mark a tool endpoint as inactive, preventing further invocations while preserving its registration record.
+   * Deactivates a tool endpoint so it is no longer discoverable or routable, preventing further tool invocations.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly description: ActionParam.PrimitiveType<'string'>;
@@ -109,11 +129,15 @@ export namespace deactivateToolEndpoint {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly inputSchema?: ActionParam.PrimitiveType<'string'> | null;
+    readonly inputSchemaHash?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly toolId: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +149,7 @@ export namespace deactivateToolEndpoint {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a tool endpoint as inactive, preventing further invocations while preserving its registration record.
+     * Deactivates a tool endpoint so it is no longer discoverable or routable, preventing further tool invocations.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deactivateToolEndpoint.Params,
@@ -140,12 +164,13 @@ export namespace deactivateToolEndpoint {
 }
 
 /**
- * Mark a tool endpoint as inactive, preventing further invocations while preserving its registration record.
+ * Deactivates a tool endpoint so it is no longer discoverable or routable, preventing further tool invocations.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} description
  * @param {ActionParam.PrimitiveType<"string">} displayName
@@ -153,9 +178,11 @@ export namespace deactivateToolEndpoint {
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [inputSchema]
+ * @param {ActionParam.PrimitiveType<"string">} [inputSchemaHash]
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} toolId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace deactivateToolEndpoint {
 export interface deactivateToolEndpoint extends ActionDefinition<deactivateToolEndpoint.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deactivateToolEndpoint';
-    description: 'Mark a tool endpoint as inactive, preventing further invocations while preserving its registration record.';
+    description: 'Deactivates a tool endpoint so it is no longer discoverable or routable, preventing further tool invocations.';
     displayName: 'Deactivate Tool Endpoint';
     modifiedEntities: {
       McpToolEndpoint: {
